@@ -439,10 +439,13 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
   function spin(){
     if(spinning || !pool.length || !$('#win').hidden) return;
     audio();
+    if(muted && cfgMusic.on) toast('Som desligado. Aperte M ou o ícone de som no topo para ouvir a música.');
+    else if(!cfgMusic.on) toast('Música desligada em Ajustes.');
     spinning = true; hub.disabled = true; wheel.classList.add('spinning');
     if(useMusic()){
       // a duração do giro vem da música: o ganhador aparece no segundo "reveal" do mp3
       startMusic().then(ok => {
+        if(!ok) toast('O navegador bloqueou a música. Libere o som para este site (ícone ao lado do endereço).');
         const ms = ok ? (cfgMusic.reveal - music.currentTime - MUSIC.lead) * 1000 : null;
         run(ms && ms > 1500 ? ms : null, ok);
       });
