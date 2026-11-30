@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorteio · Futura People</title>
+<script>
+  // Aberto como /sorteio (sem a barra final), o navegador procura logo e música em /marca.webp e /seven_nation.mp3, que não existem.
+  // Garante a barra final para os caminhos relativos funcionarem em qualquer hospedagem.
+  if(location.protocol !== 'file:' && !location.pathname.endsWith('/') && !/\.html?$/.test(location.pathname))
+    location.replace(location.pathname + '/' + location.search + location.hash);
+</script>
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +89,9 @@ aside{align-self:stretch;display:flex;flex-direction:column;gap:14px;padding:6px
 @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .status{font-size:13px;color:var(--ink2);font-weight:600}
 .status.warn{color:#9a5b00}
+.mstate{margin-top:-8px}
+.mstate::before{content:"♪ ";color:var(--muted)}
+.mstate.ok::before{content:"✓ ";color:#16a34a}
 
 /* botões */
 .btn{height:50px;padding:0 22px;border:0;border-radius:15px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,box-shadow .2s}
@@ -207,6 +216,7 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
         <ul class="wins" id="wins"></ul>
       </div>
       <div class="status" id="status"></div>
+      <div class="status mstate" id="musicState"></div>
     </aside>
   </main>
 </div>
@@ -445,7 +455,7 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
     if(useMusic()){
       // a duração do giro vem da música: o ganhador aparece no segundo "reveal" do mp3
       startMusic().then(ok => {
-        if(!ok) toast('O navegador bloqueou a música. Libere o som para este site (ícone ao lado do endereço).');
+        if(!ok && musicReady) toast('O navegador bloqueou a música. Libere o som para este site (ícone ao lado do endereço).');
         const ms = ok ? (cfgMusic.reveal - music.currentTime - MUSIC.lead) * 1000 : null;
         run(ms && ms > 1500 ? ms : null, ok);
       });
@@ -496,7 +506,12 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
     music.muted = muted; music.volume = cfgMusic.vol;
     try{ music.currentTime = cfgMusic.start; }catch(_){}
     const p = music.play();
-    return (p ? p : Promise.resolve()).then(() => true).catch(() => false);
+    // se a música ainda não carregou, espera no máximo 3 s e gira sem ela
+    const timeout = new Promise(r => setTimeout(() => r('slow'), 3000));
+    return Promise.race([(p ? p : Promise.resolve()).then(() => true).catch(() => false), timeout]).then(r => {
+      if(r === 'slow'){ music.pause(); toast('A música ainda está carregando — girando sem ela desta vez.'); return false; }
+      return r;
+    });
   }
   function fadeOutMusic(sec){
     clearInterval(fadeT);
@@ -653,6 +668,19 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
   new ResizeObserver(() => draw()).observe(cv);
   document.fonts && document.fonts.ready.then(draw);
 
+  /* baixa o mp3 inteiro para a memória logo ao abrir: no clique a música começa na hora, sem esperar a internet */
+  let musicReady = false;
+  const musicState = $('#musicState');
+  const markReady = () => { musicReady = true; musicState.textContent = 'Música pronta'; musicState.classList.add('ok'); };
+  musicState.textContent = 'Carregando música…';
+  fetch(music.getAttribute('src')).then(r => { if(!r.ok) throw 0; return r.blob(); }).then(b => {
+    music.src = URL.createObjectURL(b); music.load(); markReady();
+  }).catch(() => {
+    // sem fetch (ex.: arquivo aberto direto do computador): segue com o carregamento normal do <audio>
+    if(music.readyState >= 4) markReady(); else music.addEventListener('canplaythrough', markReady, {once:true});
+  });
+
+  hub.disabled = true;   // só libera o giro quando os números chegarem
   renderWins();
   refresh();
   setInterval(() => { if(!spinning && $('#win').hidden && !dlg.open && source!=='manual') refresh(); }, AUTO_REFRESH_MS);
