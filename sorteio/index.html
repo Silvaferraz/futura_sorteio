@@ -104,53 +104,58 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
 .row .btn{height:44px;font-size:14.5px;padding:0 16px}
 .tog{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:700;font-size:15px;cursor:pointer}
 .tog input{width:20px;height:20px;accent-color:var(--blue)}
+.range{width:100%;accent-color:var(--blue)}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.times label{font-size:13px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column;gap:6px;position:relative}
+.times input{height:46px;border-radius:12px;border:1.5px solid transparent;background:#f1f5fb;padding:0 30px 0 14px;font:700 16px Manrope,sans-serif;color:var(--ink);outline:none}
+.times input:focus{border-color:var(--blue2);background:#fff}
+.times span{position:absolute;right:12px;bottom:13px;color:var(--muted)}
+.dlg .note{margin:10px 0 0;font-size:13px}
 .dlg .close{float:right;margin:-6px -6px 0 0;box-shadow:none;background:#f1f5fb}
 
 /* ganhador */
 .win{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;
-  background:radial-gradient(circle at 50% 45%,#1f3a8f 0%,#13256a 40%,#08123a 100%)}
+  background:radial-gradient(circle at 50% 42%,#1f3a8f 0%,#13256a 45%,#08123a 100%)}
 .win[hidden]{display:none}
 .win.show{animation:fadein .35s ease both}
 .win.out{animation:fadeout .3s ease both}
+.win.idle{cursor:none}
 @keyframes fadein{from{opacity:0}}
 @keyframes fadeout{to{opacity:0}}
-.rays{position:absolute;left:50%;top:45%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;
-  background:repeating-conic-gradient(from 0deg,#ffffff12 0deg 7deg,transparent 7deg 18deg);
-  -webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 52%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 52%);animation:rot 40s linear infinite}
+.rays{position:absolute;left:50%;top:46%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;
+  background:repeating-conic-gradient(from 0deg,#ffffff0b 0deg 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 20%,transparent 50%);mask:radial-gradient(circle,#000 0,#000 20%,transparent 50%);animation:rot 60s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-.glow{position:absolute;left:50%;top:45%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;background:radial-gradient(circle,#40c8f255,transparent 65%);animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
-#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.wc{position:relative;z-index:2;text-align:center;color:#fff;padding:24px;display:flex;flex-direction:column;align-items:center}
-.kick{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(14px,1.8vw,20px);color:var(--sky);opacity:0}
-.kick svg{width:1.4em;height:1.4em;color:var(--gold)}
-.show .kick{animation:drop .6s cubic-bezier(.34,1.5,.44,1) .25s forwards}
-@keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
-.medal{position:relative;width:clamp(200px,38vmin,380px);aspect-ratio:1;margin:clamp(18px,3.5vh,34px) 0;display:grid;place-items:center;opacity:0;transform:scale(0)}
+.glow{position:absolute;left:50%;top:46%;width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;border-radius:50%;background:radial-gradient(circle,#40c8f240,transparent 62%);animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.8}}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+.wc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:20px}
+.post{position:relative;width:min(900px,92vw);text-align:center;color:#fff;opacity:0;transform:translateY(24px) scale(.96)}
+.show .post{animation:card .55s cubic-bezier(.32,.72,0,1) .05s forwards}
+@keyframes card{to{opacity:1;transform:none}}
+.post .brand{height:clamp(28px,4.6vmin,46px);width:auto;display:block;margin:0 auto;filter:brightness(0) invert(1)}
+.kick{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(16px,2.6vmin,24px);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(12px,1.7vmin,16px);color:var(--sky)}
+.kick svg{width:1.5em;height:1.5em;color:var(--gold)}
+.medal{position:relative;width:clamp(170px,30vmin,280px);aspect-ratio:1;margin:clamp(18px,3vmin,28px) auto;display:grid;place-items:center;opacity:0;transform:scale(0)}
 .show .medal{animation:boom .9s cubic-bezier(.3,1.7,.45,1) .45s forwards}
 @keyframes boom{0%{opacity:1;transform:scale(0) rotate(-25deg)}100%{opacity:1;transform:none}}
-.medal .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 28%,#3fb6ff,var(--blue2) 45%,var(--blue) 80%);
-  box-shadow:0 0 0 clamp(6px,1.1vmin,12px) #fff,0 0 0 clamp(12px,2.2vmin,24px) var(--gold),0 0 80px 20px #40c8f270,inset 0 -18px 40px #0d1a4a55}
-.medal .disc::after{content:"";position:absolute;inset:8%;border-radius:50%;border:2px dashed #ffffff66}
-.medal b{position:relative;font-size:clamp(90px,17vmin,190px);font-weight:800;line-height:1;letter-spacing:-.04em;text-shadow:0 6px 0 #0d1a4a40,0 0 30px #9fddff}
-.medal .lbl{position:absolute;bottom:17%;left:0;right:0;font-size:clamp(11px,1.4vmin,15px);font-weight:800;letter-spacing:.2em;color:#ffffffcc}
-.shock{position:absolute;inset:0;border-radius:50%;border:4px solid #fff;opacity:0}
+.medal .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#35b1ff,var(--blue2) 48%,var(--blue) 85%);
+  box-shadow:0 0 0 clamp(5px,.9vmin,9px) #fff,0 0 0 clamp(10px,1.8vmin,18px) var(--gold),0 0 70px 14px #40c8f259,inset 0 -14px 30px #0d1a4a40}
+.medal b{position:relative;color:#fff;font-size:clamp(84px,15vmin,150px);font-weight:800;line-height:1;letter-spacing:-.04em;text-shadow:0 5px 0 #0d1a4a33}
+.shock{position:absolute;inset:0;border-radius:50%;border:4px solid var(--cyan);opacity:0}
 .show .shock{animation:shock 1.2s cubic-bezier(.2,.7,.2,1) .7s}
 .show .shock.s2{border-color:var(--gold);animation-delay:.9s}
-@keyframes shock{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(2.1)}}
-.star{position:absolute;width:12%;color:var(--gold);opacity:0}
-.show .star{animation:twinkle 1.8s ease-in-out infinite}
-.star:nth-of-type(1){left:-14%;top:12%;animation-delay:1s!important}
-.star:nth-of-type(2){right:-12%;top:2%;width:8%;color:#fff;animation-delay:1.3s!important}
-.star:nth-of-type(3){right:-18%;bottom:20%;animation-delay:1.6s!important}
-.star:nth-of-type(4){left:-6%;bottom:-2%;width:8%;color:var(--sky);animation-delay:1.15s!important}
-@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-.wname{font-size:clamp(30px,5.4vmin,62px);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;max-width:90vw;text-wrap:balance;opacity:0}
+@keyframes shock{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.9)}}
+.wname{font-size:clamp(30px,5.4vmin,58px);text-shadow:0 4px 24px #08123a99;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0;text-wrap:balance;opacity:0}
 .wemp{font-size:clamp(17px,2.6vmin,26px);font-weight:600;color:#cfe6ff;margin:8px 0 0;opacity:0}
+.wemp:empty{display:none}
 .show .wname{animation:up .7s cubic-bezier(.32,.72,0,1) 1.1s forwards}
 .show .wemp{animation:up .7s cubic-bezier(.32,.72,0,1) 1.25s forwards}
-.wact{display:flex;gap:12px;margin-top:clamp(22px,4.5vh,44px);opacity:0}
+.wact{display:flex;gap:12px;margin-top:clamp(18px,3.5vh,32px);opacity:0}
 .show .wact{animation:up .6s ease 1.7s forwards}
+.wact .btn{transition:opacity .4s}
+.win.idle .wact .btn{opacity:0;pointer-events:none}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:14px;box-shadow:0 12px 30px #0d1a4a40;opacity:0;transition:all .3s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
@@ -163,6 +168,10 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
   .wins{max-height:none}
 }
 @media (max-width:560px){ .top{flex-wrap:wrap;gap:8px;padding:14px 16px} .top img{height:24px} .chip{order:9;width:100%;justify-content:center;height:36px;font-size:13.5px} .ib{width:36px;height:36px} .hint{display:none} .wheel{margin-top:10px} }
+/* tela cheia: só a roleta */
+.fs .top,.fs aside,.fs .hint{display:none}
+.fs main{grid-template-columns:minmax(0,1fr);padding:0;min-height:100vh;min-height:100dvh;place-items:center}
+.fs .wheel{--size:min(88vh,92vw);margin:0}
 @media (prefers-reduced-motion:reduce){.rays,.glow,.bulbs i,.hub::before{animation:none!important}}
 </style>
 </head>
@@ -214,6 +223,16 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
     <div class="row"><button class="btn sec" type="button" id="applyManual">Usar estes números</button></div>
 
     <label class="tog"><input type="checkbox" id="rm" checked> Tirar da roleta quem já ganhou</label>
+
+    <label class="tog"><input type="checkbox" id="mOn" checked> Tocar música no giro</label>
+    <label class="t" for="mVol">Volume da música <span id="mVolTxt"></span></label>
+    <input type="range" id="mVol" min="0" max="100" step="1" class="range">
+    <div class="times">
+      <label>Música começa em<input type="number" id="mStart" min="0" step="0.1" inputmode="decimal"><span>s</span></label>
+      <label>Ganhador aparece em<input type="number" id="mReveal" min="0" step="0.1" inputmode="decimal"><span>s</span></label>
+    </div>
+    <p class="note" id="mInfo"></p>
+    <div class="row"><button class="btn sec" type="button" id="mTest">Ouvir o trecho</button></div>
     <div class="row" style="margin-top:18px"><button class="btn sec" type="button" id="clearWins">Limpar lista de ganhadores</button></div>
   </form>
 </dialog>
@@ -221,19 +240,17 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
 <div class="win" id="win" hidden>
   <div class="rays"></div><div class="glow"></div>
   <div class="wc">
-    <div class="kick"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V5h3zm0 4H6v1a3 3 0 0 0 1.4 2.5A7 7 0 0 1 7 8zm10 0v1a7 7 0 0 1-.4 2.5A3 3 0 0 0 18 8V7z"/></svg>Temos um ganhador!</div>
-    <div class="medal">
-      <span class="shock"></span><span class="shock s2"></span>
-      <div class="disc"></div>
-      <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-      <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-      <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-      <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-      <b id="wNum">0</b>
-      <span class="lbl">NÚMERO DA SORTE</span>
+    <div class="post">
+      <img class="brand" src="marca.webp" alt="Futura People">
+      <div class="kick"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V5h3zm0 4H6v1a3 3 0 0 0 1.4 2.5A7 7 0 0 1 7 8zm10 0v1a7 7 0 0 1-.4 2.5A3 3 0 0 0 18 8V7z"/></svg>Ganhador do sorteio</div>
+      <div class="medal">
+        <span class="shock"></span><span class="shock s2"></span>
+        <div class="disc"></div>
+        <b id="wNum">0</b>
+      </div>
+      <h1 class="wname" id="wName"></h1>
+      <p class="wemp" id="wEmp"></p>
     </div>
-    <h1 class="wname" id="wName"></h1>
-    <p class="wemp" id="wEmp"></p>
     <div class="wact">
       <button class="btn ghost" id="wClose">Fechar</button>
       <button class="btn pri" id="wAgain">Sortear de novo</button>
@@ -243,6 +260,7 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
 </div>
 
 <div class="toast" id="toast"></div>
+<audio id="music" src="seven_nation.mp3" preload="auto"></audio>
 
 <script>
 {
@@ -251,12 +269,17 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
      A roleta chama  SCRIPT_URL?action=numeros  e espera {ok:true, lista:[{numero,nome,empresa}]}. */
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFLZJIg07iGzlWRAXVg_uqtSJlVY_hp1vpAn1L1TXmj9M7H3e9JgXfCm32vc-g9jC2hw/exec";
   const AUTO_REFRESH_MS = 45000;   // relê a planilha enquanto ninguém está girando
+  /* Música do giro (os tempos também dá para mudar em Ajustes, sem mexer aqui).
+     start  = segundo do mp3 em que a música começa ao clicar em GIRAR
+     reveal = segundo do mp3 em que o número do ganhador "explode" na tela
+     lead   = a tela abre um pouquinho antes para a medalha bater exatamente no reveal */
+  const MUSIC = { start: 45, reveal: 55, volume: 0.8, lead: 0.5, fadeOut: 2 };
   const DEMO_RANGE = [1, 50];      // usado se a planilha não responder
   /* ============================ */
 
   const $ = s => document.querySelector(s);
   const cv = $('#cv'), wheel = $('#wheel'), hub = $('#spin'), ptr = $('#ptr');
-  const LS = { wins:'fp-roleta-ganhadores', rm:'fp-roleta-remover', manual:'fp-roleta-manual', mute:'fp-roleta-mudo' };
+  const LS = { wins:'fp-roleta-ganhadores', rm:'fp-roleta-remover', manual:'fp-roleta-manual', mute:'fp-roleta-mudo', music:'fp-roleta-musica' };
   const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(_){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} } };
 
   let participants = [];          // [{numero,nome,empresa}]
@@ -264,6 +287,7 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
   let winners = store.get(LS.wins, []);
   let removeWinners = store.get(LS.rm, true);
   let muted = store.get(LS.mute, false);
+  const cfgMusic = Object.assign({ on:true, start:MUSIC.start, reveal:MUSIC.reveal, vol:MUSIC.volume }, store.get(LS.music, {}));
   let pool = [];
   let rot = 0, spinning = false, current = null;
 
@@ -378,7 +402,7 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
   let ac = null, lastTick = 0;
   function audio(){ if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(_){} } if(ac && ac.state==='suspended') ac.resume(); return ac; }
   function tick(){
-    if(muted || !ac) return;
+    if(muted || !ac || playingMusic) return;
     const now = ac.currentTime; if(now - lastTick < 0.03) return; lastTick = now;
     const o = ac.createOscillator(), g = ac.createGain();
     o.type='triangle'; o.frequency.setValueAtTime(1500,now); o.frequency.exponentialRampToValueAtTime(600,now+0.04);
@@ -416,51 +440,96 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
     if(spinning || !pool.length || !$('#win').hidden) return;
     audio();
     spinning = true; hub.disabled = true; wheel.classList.add('spinning');
+    if(useMusic()){
+      // a duração do giro vem da música: o ganhador aparece no segundo "reveal" do mp3
+      startMusic().then(ok => {
+        const ms = ok ? (cfgMusic.reveal - music.currentTime - MUSIC.lead) * 1000 : null;
+        run(ms && ms > 1500 ? ms : null, ok);
+      });
+    } else run(null, false);
+  }
+
+  function run(totalMs, withMusic){
+    playingMusic = withMusic;
     const n = pool.length, seg = 360/n;
     const idx = rnd(n);
     const winner = pool[idx];
     const land = (idx + 0.18 + 0.64*rnd01()) * seg;
     const start = rot, back = 10;
     const delta = ((360 - land) - ((start - back) % 360) + 720) % 360;
-    const target = start - back + (6 + rnd(3)) * 360 + delta;
-    const windUp = 380, dur = 7200 + rnd01()*1600;
+    const windUp = 380, pause = withMusic ? 0 : 350;
+    const dur = totalMs ? totalMs - windUp : 7200 + rnd01()*1600;
+    const turns = totalMs ? Math.max(4, Math.round(dur/1300)) : 6 + rnd(3);   // giro longo = mais voltas
+    const target = start - back + turns * 360 + delta;
     let last = segAt(rot, n), t0 = null;
     function frame(ts){
       if(t0===null) t0 = ts;
       const e = ts - t0;
       if(e < windUp){ rot = start - back*easeInOut(e/windUp); }
-      else { const p = Math.min(1,(e-windUp)/dur); rot = (start-back) + (target-(start-back))*easeOut(p); }
+      else { const p = Math.min(1,(e-windUp)/dur); rot = (start-back) + (target-(start-back))*(withMusic ? 1 - Math.pow(1-p, 3) : easeOut(p)); }
       applyRot();
       const s = segAt(rot, n);
       if(s !== last){ last = s; tick(); kickPointer(); }
       if(e < windUp + dur) requestAnimationFrame(frame);
-      else { rot = target % 360; applyRot(); done(winner); }
+      else { rot = target % 360; applyRot(); done(winner, pause); }
     }
     requestAnimationFrame(frame);
   }
 
-  function done(w){
+  function done(w, pause){
     spinning = false; wheel.classList.remove('spinning');
     current = w;
     winners.unshift({...w, quando: Date.now()}); store.set(LS.wins, winners);
     renderWins();
-    setTimeout(()=>showWinner(w), 350);
+    setTimeout(()=>showWinner(w), pause);
+  }
+
+  /* ---------- música ---------- */
+  const music = $('#music');
+  let playingMusic = false, fadeT = 0;
+  const useMusic = () => cfgMusic.on && !muted && music && cfgMusic.reveal - cfgMusic.start >= 3;
+  function startMusic(){
+    clearInterval(fadeT);
+    music.muted = muted; music.volume = cfgMusic.vol;
+    try{ music.currentTime = cfgMusic.start; }catch(_){}
+    const p = music.play();
+    return (p ? p : Promise.resolve()).then(() => true).catch(() => false);
+  }
+  function fadeOutMusic(sec){
+    clearInterval(fadeT);
+    if(music.paused) return;
+    const v0 = music.volume, steps = Math.max(1, Math.round(sec*30)); let i = 0;
+    fadeT = setInterval(() => {
+      i++; try{ music.volume = Math.max(0, v0 * (1 - i/steps)); }catch(_){}
+      if(i >= steps){ clearInterval(fadeT); music.pause(); music.volume = cfgMusic.vol; }
+    }, 1000/30);
   }
 
   /* ---------- tela do ganhador ---------- */
   function showWinner(w){
     const el = $('#win');
     $('#wNum').textContent = w.numero;
-    $('#wName').textContent = w.nome || `Número ${w.numero}`;
-    $('#wEmp').textContent = w.nome ? (w.empresa || '') : 'Confira quem está com este número!';
-    el.hidden = false; el.classList.remove('out'); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
-    fanfare();
+    $('#wName').textContent = w.nome || 'Confira seu cartão!';
+    $('#wEmp').textContent = w.nome ? (w.empresa || '') : '';
+    el.hidden = false; el.classList.remove('out','idle'); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    if(!playingMusic) fanfare();
     confetti();
     setTimeout(()=>$('#wAgain').focus({preventScroll:true}), 1800);
+    wake(5000);
   }
+  /* os botões somem sozinhos para a tela ficar limpa na foto; voltam ao mexer o mouse */
+  let idleT = 0;
+  function wake(ms){
+    const el = $('#win'); if(el.hidden) return;
+    el.classList.remove('idle'); clearTimeout(idleT);
+    idleT = setTimeout(() => el.classList.add('idle'), ms || 2500);
+  }
+  ['mousemove','pointerdown','touchstart'].forEach(ev => $('#win').addEventListener(ev, () => wake(), {passive:true}));
   function closeWinner(then){
     const el = $('#win'); if(el.hidden) return;
+    clearTimeout(idleT); el.classList.remove('idle');
     el.classList.add('out');
+    if(playingMusic){ fadeOutMusic(then ? 0.6 : MUSIC.fadeOut); playingMusic = false; }
     setTimeout(()=>{ el.hidden = true; el.classList.remove('show','out'); stopConfetti(); rebuild(); hub.focus({preventScroll:true}); if(then) setTimeout(then, 450); }, 300);
   }
   $('#wClose').onclick = () => closeWinner();
@@ -511,7 +580,37 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
 
   /* ---------- ajustes ---------- */
   const dlg = $('#dlg');
-  $('#cfg').onclick = () => { if(spinning) return; $('#rm').checked = removeWinners; const m = store.get(LS.manual,null); $('#manual').value = m || ''; dlg.showModal(); };
+  $('#cfg').onclick = () => { if(spinning) return; $('#rm').checked = removeWinners; const m = store.get(LS.manual,null); $('#manual').value = m || ''; fillMusic(); dlg.showModal(); };
+
+  /* música em Ajustes */
+  const saveMusic = () => store.set(LS.music, cfgMusic);
+  function musicInfo(){
+    const d = +(cfgMusic.reveal - cfgMusic.start).toFixed(1);
+    $('#mInfo').textContent = d >= 3 ? `O giro vai durar ${String(d).replace('.',',')} s.` : 'O ganhador precisa aparecer pelo menos 3 s depois do início.';
+    $('#mVolTxt').textContent = `(${Math.round(cfgMusic.vol*100)}%)`;
+  }
+  function fillMusic(){
+    $('#mOn').checked = cfgMusic.on; $('#mVol').value = Math.round(cfgMusic.vol*100);
+    $('#mStart').value = cfgMusic.start; $('#mReveal').value = cfgMusic.reveal; musicInfo();
+  }
+  $('#mOn').onchange = e => { cfgMusic.on = e.target.checked; saveMusic(); };
+  $('#mVol').oninput = e => { cfgMusic.vol = e.target.value/100; try{ music.volume = cfgMusic.vol; }catch(_){} saveMusic(); musicInfo(); };
+  ['mStart','mReveal'].forEach(id => $('#'+id).oninput = e => {
+    const v = parseFloat(String(e.target.value).replace(',','.'));
+    if(!Number.isFinite(v) || v < 0) return;
+    cfgMusic[id==='mStart' ? 'start' : 'reveal'] = v; saveMusic(); musicInfo();
+  });
+  let testT = 0;
+  $('#mTest').onclick = () => {
+    clearTimeout(testT);
+    if(!music.paused){ fadeOutMusic(0.3); $('#mTest').textContent = 'Ouvir o trecho'; return; }
+    startMusic().then(ok => {
+      if(!ok){ toast('Não consegui tocar o mp3.'); return; }
+      $('#mTest').textContent = 'Parar';
+      testT = setTimeout(() => { fadeOutMusic(1.5); $('#mTest').textContent = 'Ouvir o trecho'; }, (cfgMusic.reveal - cfgMusic.start + 3) * 1000);
+    });
+  };
+  dlg.addEventListener('close', () => { if(!spinning && $('#win').hidden && !music.paused){ clearTimeout(testT); fadeOutMusic(0.3); $('#mTest').textContent = 'Ouvir o trecho'; } });
   $('#rm').onchange = e => { removeWinners = e.target.checked; store.set(LS.rm, removeWinners); if(!spinning) rebuild(); };
   $('#reload').onclick = async () => { dlg.close(); await refresh({forceSheet:true, toast:true}); };
   $('#applyManual').onclick = () => {
@@ -524,17 +623,24 @@ dialog::backdrop{background:#0d1a4a66;backdrop-filter:blur(3px)}
   /* ---------- controles ---------- */
   hub.onclick = spin;
   const sndB = $('#snd');
-  const setMute = m => { muted = m; store.set(LS.mute, m); sndB.classList.toggle('muted', m); };
+  const setMute = m => { muted = m; store.set(LS.mute, m); sndB.classList.toggle('muted', m); music.muted = m; };
   setMute(muted);
   sndB.onclick = () => { audio(); setMute(!muted); };
-  $('#fs').onclick = () => { if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
+  const setFs = on => { document.body.classList.toggle('fs', on); requestAnimationFrame(draw); };
+  $('#fs').onclick = () => {
+    const el = document.documentElement;
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(el.requestFullscreen) el.requestFullscreen().catch(()=>setFs(true));
+    else setFs(!document.body.classList.contains('fs'));        // navegador sem tela cheia (ex.: iPhone)
+  };
+  document.addEventListener('fullscreenchange', () => setFs(!!document.fullscreenElement));
   document.addEventListener('keydown', e => {
     if(dlg.open || e.target.closest('input,textarea')) return;
     if(e.code==='Space' || e.key==='Enter'){
       if(!$('#win').hidden){ if(e.target===$('#wClose')) return; e.preventDefault(); closeWinner(spin); return; }
       e.preventDefault(); spin();
     }
-    else if(e.key==='Escape') closeWinner();
+    else if(e.key==='Escape'){ if(!$('#win').hidden) closeWinner(); else if(!document.fullscreenElement) setFs(false); }
     else if(e.key==='f' || e.key==='F') $('#fs').click();
     else if(e.key==='m' || e.key==='M') sndB.click();
   });
