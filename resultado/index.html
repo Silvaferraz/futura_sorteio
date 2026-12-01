@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futura People – Resultado do evento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: relatório de evento, direto, otimista — números grandes, pouca tinta.
+IDEA: o "boletim do dia" da Futura People: o que o público do evento disse.
+PICTURE: o bloco de interesse (Atração x Monitoramento) é o destaque do primeiro ecrã.
+COLOUR and TYPE: marca Futura — marinho #1D3176 para texto, azuis #0492FA/#40C8F2/#4B5FC4 para dados, fundo #EAF2FB; Manrope.
+LAYOUT: cabeçalho com logo, faixa de 4 números, depois cartões em grade 2 colunas que viram 1 no celular.
+*/
+:root{color-scheme:light;--bg:#eaf2fb;--card:#fff;--ink:#1d3176;--ink2:#4a5a8c;--muted:#7b88ad;--line:#1d317614;--track:#1d31760d;
+  --c1:#0492fa;--c2:#40c8f2;--c3:#4b5fc4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
+  background-image:radial-gradient(55% 35% at 100% 0%,#0492fa22,transparent 70%),radial-gradient(45% 30% at 0% 100%,#40c8f226,transparent 70%);}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 48px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:26px}
+header img{width:190px;height:auto;display:block;margin-bottom:18px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.025em;text-wrap:balance;max-width:20ch}
+.sub{margin:8px 0 0;color:var(--ink2);font-size:16px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fff;font-size:14px;font-weight:700;color:var(--ink2);box-shadow:0 1px 2px #172a5e0f}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--c1)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 1px 2px #172a5e0a,0 10px 28px #172a5e0d}
+.kpi b{display:block;font-size:clamp(32px,4.2vw,44px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.kpi b small{font-size:.5em;font-weight:700;margin-left:2px}
+.kpi span{display:block;margin-top:8px;font-size:14px;color:var(--ink2);font-weight:600;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border-radius:24px;padding:22px 22px 20px;box-shadow:0 1px 2px #172a5e0a,0 10px 28px #172a5e0d}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:19px;line-height:1.25;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+.ig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;align-items:start}
+.ig .stack{margin-top:0}
+.card .lead{margin:0 0 18px;color:var(--ink2);font-size:14.5px}
+/* bars */
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(92px,150px) 1fr 74px;align-items:center;gap:12px;cursor:default}
+.row .lab{font-size:14.5px;font-weight:700;white-space:nowrap}
+.row .tr{height:26px;border-radius:7px;background:var(--track);overflow:hidden}
+.row .fill{height:100%;border-radius:0 6px 6px 0;width:0;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .val b{font-size:17px;font-weight:800}
+.row .val small{display:block;font-size:12px;color:var(--muted);font-weight:600;line-height:1.1}
+.row:hover .fill{filter:brightness(1.08)}
+/* stacked */
+.stack{display:flex;gap:2px;height:44px;border-radius:12px;overflow:hidden;margin:4px 0 12px}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;width:0;transition:width .9s cubic-bezier(.4,0,.2,1);white-space:nowrap;cursor:default}
+.stack div.lt{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--ink2);font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.mini b{display:block;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.mini span{display:block;font-size:13.5px;color:var(--ink2);font-weight:600;margin-top:6px;line-height:1.35}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:8px 11px;border-radius:10px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;z-index:9;max-width:240px;line-height:1.35}
+.tip.on{opacity:1;transform:none}
+details{margin-top:14px;background:var(--card);border-radius:20px;padding:16px 22px}
+summary{cursor:pointer;font-weight:800;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--muted);font-weight:700;font-size:12.5px}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);text-align:center}
+.clk{cursor:pointer}
+.kpi.clk,.row.clk{transition:transform .15s,box-shadow .15s,background .15s}
+.kpi.clk:hover{transform:translateY(-2px);box-shadow:0 2px 4px #172a5e12,0 14px 32px #172a5e1a}
+.row.clk{border-radius:10px;margin:-4px -6px;padding:4px 6px}
+.row.clk:hover{background:#0492fa0d}
+.stack div.clk:hover{filter:brightness(1.08)}
+.hint{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;font-size:13px;font-weight:700;color:var(--c1)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:#17245455;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#f7faff;z-index:21;transform:translateX(102%);transition:transform .32s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;box-shadow:-24px 0 80px #172a5e2e}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dh{padding:22px 22px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.dh small{display:block;font-size:13px;font-weight:700;color:var(--c1)}
+.dh h3{margin:2px 0 4px;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em;padding-right:40px}
+.dh p{margin:0;color:var(--ink2);font-size:14px}
+.dact{display:flex;gap:8px;margin-top:12px}
+.btn{height:40px;padding:0 14px;border-radius:12px;border:0;font:700 14px Manrope,sans-serif;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:#eef3fb;color:var(--ink)}
+.btn:focus-visible,.x:focus-visible{outline:3px solid #0492fa66;outline-offset:2px}
+.x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;border:0;background:#eef3fb;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.dl{flex:1;overflow:auto;padding:14px 16px 28px;display:grid;gap:10px;align-content:start}
+.p{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px #172a5e0a}
+.p b{display:block;font-size:16px;font-weight:800;line-height:1.25}
+.p .cg{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
+.p .em{display:block;font-size:15px;font-weight:700;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#eef3fb;color:var(--ink2);white-space:nowrap}
+.tags .a{background:#0492fa1a;color:#0262ad}.tags .m{background:#4b5fc41f;color:#3a4a9e}
+/* lista completa */
+.all{margin-top:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input{flex:1 1 220px;height:46px;border-radius:14px;border:1.5px solid transparent;background:#f1f5fb;padding:0 14px;font:600 16px Manrope,sans-serif;color:var(--ink);outline:none}
+.tools input:focus{border-color:var(--c1);background:#fff}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.plist .p{background:#f7faff;box-shadow:none}
+.empty{color:var(--muted);font-size:14px;padding:10px 2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;opacity:0;transition:all .2s;z-index:30;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.ig{grid-template-columns:1fr}.ig>div:last-child{padding-top:18px;border-top:1px solid var(--line)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.row{grid-template-columns:1fr auto;grid-template-areas:'lab val' 'tr tr';gap:4px 10px}.row .lab{grid-area:lab;font-size:14px;white-space:normal}.row .val{grid-area:val}.row .val small{display:inline;margin-left:6px}.row .tr{grid-area:tr;height:20px}.card{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <img src="data:image/webp;base64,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" alt="Futura People">
+      <h1>3 em cada 4 participantes querem melhorar a atração e seleção</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <span class="badge"><i></i>Evento de 1º de dezembro de 2026</span>
+  </header>
+
+  <p class="hint">Toque em qualquer número ou barra para ver quem está nele</p>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <article class="card wide">
+      <h2>O que mais atraiu</h2>
+      <p class="lead">Cada pessoa podia marcar uma ou as duas soluções. Clique para ver quem se interessou por cada uma.</p>
+      <div class="ig">
+      <div class="rows" id="interesse"></div>
+      <div>
+        <p class="lead" style="margin-bottom:10px"><b id="ambosTxt" style="color:var(--ink)"></b></p>
+        <div class="stack" id="stack"></div>
+        <div class="legend" id="stackLeg"></div>
+      </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Porte das empresas</h2>
+      <p class="lead" id="porteLead"></p>
+      <div class="rows" id="porte"></div>
+    </article>
+
+    <article class="card">
+      <h2>Empresas com filial</h2>
+      <p class="lead" id="filLead"></p>
+      <div class="rows" id="filQtd"></div>
+      <div class="split">
+        <div class="mini"><b id="filMed"></b><span>filiais por empresa (mediana)</span></div>
+        <div class="mini"><b id="filTot"></b><span>filiais somadas</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="card all">
+    <h2>Todos os participantes</h2>
+    <p class="lead">Busque por nome, cargo ou empresa.</p>
+    <div class="tools"><input id="q" type="search" placeholder="Buscar…" aria-label="Buscar participante"><button class="btn ghost" id="copyAll" type="button">Copiar lista</button></div>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <details>
+    <summary>Ver todos os números em tabela</summary>
+    <table id="tbl"><thead><tr><th>Métrica</th><th class="r">Respostas</th><th class="r">% do total</th></tr></thead><tbody></tbody></table>
+  </details>
+  <p class="foot">Fonte: planilha “Futura People – Sorteio (respostas do formulário)”, 26 respostas exportadas em 01/12/2026. Percentuais sobre o total de participantes, arredondados. Uso interno da equipe Futura People.</p>
+</div>
+<div class="tip" id="tip"></div>
+<div id="dw"><div class="scrim" id="scrim"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dh"><button class="x" id="dx" aria-label="Fechar">×</button><small id="dCount"></small><h3 id="dTitle"></h3><p id="dSub"></p>
+  <div class="dact"><button class="btn" id="dCopy" type="button">Copiar lista</button></div></div>
+  <div class="dl" id="dList"></div>
+</aside></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+  const D = {"total": 26, "atracao": 20, "monit": 18, "ambos": 12, "soAtr": 8, "soMon": 6, "porte": [{"l": "Até 50", "n": 8}, {"l": "51-100", "n": 5}, {"l": "101-200", "n": 4}, {"l": "201-300", "n": 4}, {"l": "301-400", "n": 2}, {"l": "600+", "n": 3}], "filialSim": 14, "filialTotal": 95, "filialMediana": 3.5, "filialFaixas": [{"l": "1 a 2", "n": 2}, {"l": "3 a 4", "n": 8}, {"l": "5 a 6", "n": 3}, {"l": "7 ou mais", "n": 1}], "ritmo": [{"t": "08:56", "n": 2}, {"t": "08:57", "n": 3}, {"t": "08:58", "n": 5}, {"t": "08:59", "n": 9}, {"t": "09:00", "n": 4}, {"t": "09:01", "n": 1}, {"t": "09:02", "n": 0}, {"t": "09:03", "n": 0}, {"t": "09:04", "n": 0}, {"t": "09:05", "n": 1}, {"t": "09:06", "n": 1}], "primeira": "08:56", "ultima": "09:06", "ate0900": 23, "pessoas": [{"nome": "Marilia", "cargo": "Administrativo comercial", "empresa": "Sona", "porte": "Até 50", "filial": "Não", "qtd": "", "interesse": "Monitoramento da jornada", "hora": "08:56"}, {"nome": "Géssica", "cargo": "Gestora de Pessoas e Cultura", "empresa": "Irriga Global", "porte": "51-100", "filial": "Não", "qtd": "", "interesse": "Atração e Seleção", "hora": "08:56"}, {"nome": "Diovana Lima da Rocha", "cargo": "Analista de DP", "empresa": "Antoniazzi e Cia Ltda", "porte": "301-400", "filial": "Sim", "qtd": "4", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:57"}, {"nome": "Eliandra", "cargo": "Coordenadora de RH", "empresa": "Moinho Santa Maria", "porte": "301-400", "filial": "Sim", "qtd": "2", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:57"}, {"nome": "Claudio Reinaldo Lenz", "cargo": "Diretor", "empresa": "Grupo Algo Mais", "porte": "Até 50", "filial": "Não", "qtd": "", "interesse": "Monitoramento da jornada", "hora": "08:57"}, {"nome": "Mariana Teles", "cargo": "Analista de RH", "empresa": "Construtora Continental de São Paulo", "porte": "201-300", "filial": "Sim", "qtd": "3", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:58"}, {"nome": "Silvia Carvalho Guastavino", "cargo": "Empresária", "empresa": "Ortobom", "porte": "Até 50", "filial": "Não", "qtd": "", "interesse": "Atração e Seleção", "hora": "08:58"}, {"nome": "Francielle Gonçalves Pereira Gomes", "cargo": "Gerente de Pessoas & Cultura", "empresa": "Grupo Voalle", "porte": "101-200", "filial": "Não", "qtd": "", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:58"}, {"nome": "Sandrini Cavalheiro", "cargo": "Gerente de RH", "empresa": "Santa Lucia Distribuidora de Combustiveis", "porte": "201-300", "filial": "Sim", "qtd": "3", "interesse": "Atração e Seleção", "hora": "08:58"}, {"nome": "Greyce", "cargo": "Diretora", "empresa": "Beltrame", "porte": "600+", "filial": "Sim", "qtd": "5", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:58"}, {"nome": "Michelli", "cargo": "Diretora RH", "empresa": "Grupo Libraga e Brandão", "porte": "600+", "filial": "Sim", "qtd": "49", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:59"}, {"nome": "Camila", "cargo": "Gestora", "empresa": "Fisma", "porte": "51-100", "filial": "Não", "qtd": "", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:59"}, {"nome": "Lisiane Cortes Garcia", "cargo": "Supervisora comercial e compradora", "empresa": "Lojas Natura", "porte": "Até 50", "filial": "Sim", "qtd": "3", "interesse": "Atração e Seleção", "hora": "08:59"}, {"nome": "Lucelia Dornelles", "cargo": "Supervisora Adm financeiro Rh", "empresa": "Grupo Parvin", "porte": "Até 50", "filial": "Sim", "qtd": "1", "interesse": "Monitoramento da jornada", "hora": "08:59"}, {"nome": "Magda Lucero Fonseca", "cargo": "Gestora RH", "empresa": "Coca-Cola Femsa", "porte": "600+", "filial": "Sim", "qtd": "3", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:59"}, {"nome": "Neci Eich Einloft", "cargo": "Sócia Administradora", "empresa": "Beliva Comércio Produtos Alimentícios LTDA", "porte": "Até 50", "filial": "Não", "qtd": "", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:59"}, {"nome": "Tais Lima", "cargo": "Diretora", "empresa": "Tais Lima Comunicação", "porte": "Até 50", "filial": "Não", "qtd": "", "interesse": "Monitoramento da jornada", "hora": "08:59"}, {"nome": "Patrícia Tolio", "cargo": "Gerente Administrativo", "empresa": "Baristo Café", "porte": "101-200", "filial": "Sim", "qtd": "6", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "08:59"}, {"nome": "Cristina", "cargo": "Diretora financeira", "empresa": "Cooparcentro", "porte": "101-200", "filial": "Sim", "qtd": "5", "interesse": "Atração e Seleção", "hora": "08:59"}, {"nome": "Elizandra Scremin", "cargo": "Diretora executiva", "empresa": "Cauzzo mais", "porte": "201-300", "filial": "Não", "qtd": "", "interesse": "Monitoramento da jornada", "hora": "09:00"}, {"nome": "Elisandra Grazioli", "cargo": "Analista RH", "empresa": "Clínica de Oncologista Viver", "porte": "Até 50", "filial": "Não", "qtd": "", "interesse": "Atração e Seleção", "hora": "09:00"}, {"nome": "Maida Dimperio", "cargo": "Gerente RH", "empresa": "Hotéis Dom Rafael", "porte": "51-100", "filial": "Sim", "qtd": "4", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "09:00"}, {"nome": "Luísa de Lima Ferreira", "cargo": "Analista de Recursos Humanos", "empresa": "Siqueira Hotéis Ltda.", "porte": "51-100", "filial": "Sim", "qtd": "4", "interesse": "Atração e Seleção, Monitoramento da jornada", "hora": "09:00"}, {"nome": "Rosangela M Smolski", "cargo": "Assistente Adm Pessoal", "empresa": "Colégio Fatima", "porte": "101-200", "filial": "Sim", "qtd": "3", "interesse": "Atração e Seleção", "hora": "09:01"}, {"nome": "Odimara Marion Lamb", "cargo": "Diretora", "empresa": "Agrimec", "porte": "201-300", "filial": "Não", "qtd": "", "interesse": "Atração e Seleção", "hora": "09:05"}, {"nome": "Luis", "cargo": "Gerente", "empresa": "Cyrilla", "porte": "51-100", "filial": "Não", "qtd": "", "interesse": "Monitoramento da jornada", "hora": "09:06"}]};
+  const N = D.total;
+  const pct = v => Math.round(v / N * 100);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = s => document.querySelector(s);
+  const tip = $('#tip');
+  const P = D.pessoas;
+  const isA = p => p.interesse.includes('Atração'), isM = p => p.interesse.includes('Monitoramento');
+  const fBucket = q => q<=2?'1 a 2':q<=4?'3 a 4':q<=6?'5 a 6':'7 ou mais';
+  const F = {
+    all: ['Todos os participantes', () => true],
+    atr: ['Interesse em Atração e Seleção', isA],
+    mon: ['Interesse em Monitoramento da jornada', isM],
+    soatr: ['Só Atração e Seleção', p => isA(p) && !isM(p)],
+    ambos: ['Interesse nas duas soluções', p => isA(p) && isM(p)],
+    somon: ['Só Monitoramento da jornada', p => isM(p) && !isA(p)],
+    filsim: ['Empresas com filial', p => p.filial === 'Sim'],
+  };
+  const filt = k => {
+    if (F[k]) return {t:F[k][0], f:F[k][1]};
+    const i = k.indexOf(':'), a = k.slice(0, i), v = k.slice(i + 1);
+    if (a === 'porte') return {t:'Empresas com ' + (v === 'Até 50' ? 'até 50' : v.replace('-', ' a ')) + ' colaboradores', f:p => p.porte === v};
+    if (a === 'filq') return {t:'Empresas com ' + v + ' filiais', f:p => p.filial === 'Sim' && fBucket(+p.qtd) === v};
+  };
+
+  $('#sub').textContent = `${N} participantes, de ${new Set(P.map(p => p.empresa.toLowerCase())).size} empresas, responderam no evento.`;
+
+  const kpis = [
+    [N, '', 'participantes no sorteio', 'all'],
+    [pct(D.atracao), '%', 'interesse em Atração e Seleção', 'atr'],
+    [pct(D.monit), '%', 'interesse em Monitoramento da jornada', 'mon'],
+    [pct(D.filialSim), '%', 'das empresas têm filial', 'filsim'],
+  ];
+  $('#kpis').innerHTML = kpis.map(k => `<div class="kpi clk" role="button" tabindex="0" data-f="${k[3]}"><b>${k[0]}<small>${k[1]}</small></b><span>${k[2]}</span></div>`).join('');
+
+  function rows(el, items, color, base) {
+    const max = Math.max(...items.map(i => i.n));
+    el.innerHTML = items.map(i => {
+      const p = Math.round(i.n / (base || N) * 100);
+      return `<div class="row clk" role="button" tabindex="0" data-f="${esc(i.f)}" data-tip="${esc(i.l)}: ${i.n} de ${base || N} (${p}%) · clique para ver"><span class="lab">${esc(i.l)}</span><div class="tr"><div class="fill" style="background:${i.c || color}" data-w="${(i.n / (i.scale || max)) * 100}"></div></div><span class="val"><b>${p}%</b><small>${i.n} ${i.n === 1 ? i.u1 || 'resposta' : i.u || 'respostas'}</small></span></div>`;
+    }).join('');
+  }
+
+  rows($('#interesse'), [
+    {l:'Atração e Seleção', n:D.atracao, c:'var(--c1)', scale:N, f:'atr'},
+    {l:'Monitoramento', n:D.monit, c:'var(--c3)', scale:N, f:'mon'},
+  ]);
+  $('#ambosTxt').textContent = `${pct(D.ambos)}% marcaram as duas soluções.`;
+
+  function stack(el, leg, parts, base) {
+    el.innerHTML = parts.map(p => { const v = Math.round(p.n / base * 100);
+      return `<div class="clk ${p.lt ? 'lt' : ''}" role="button" tabindex="0" data-f="${p.f}" style="background:${p.c}" data-w="${p.n / base * 100}" data-tip="${esc(p.l)}: ${p.n} de ${base} (${v}%)">${v}%</div>`; }).join('');
+    leg.innerHTML = parts.map(p => `<span><i style="background:${p.c}"></i>${esc(p.l)} · ${p.n}</span>`).join('');
+  }
+  stack($('#stack'), $('#stackLeg'), [
+    {l:'Só Atração e Seleção', n:D.soAtr, c:'var(--c1)', f:'soatr'},
+    {l:'As duas', n:D.ambos, c:'var(--c2)', lt:1, f:'ambos'},
+    {l:'Só Monitoramento', n:D.soMon, c:'var(--c3)', f:'somon'},
+  ], N);
+  $('#filMed').textContent = String(D.filialMediana).replace('.', ',');
+  $('#filTot').textContent = D.filialTotal;
+  $('#filLead').textContent = `${D.filialSim} das ${N} empresas têm filial. Quantas filiais cada uma informou:`;
+
+  const ate100 = D.porte.filter(p => p.l === 'Até 50' || p.l === '51-100').reduce((a, p) => a + p.n, 0);
+  $('#porteLead').textContent = `Número de colaboradores. Metade das empresas (${pct(ate100)}%) tem até 100 colaboradores.`;
+  rows($('#porte'), D.porte.map(p => ({l: p.l === 'Até 50' ? 'Até 50' : p.l.replace('-', '–'), n:p.n, f:'porte:'+p.l})), 'var(--c1)');
+
+  rows($('#filQtd'), D.filialFaixas.map(f => ({l:f.l, n:f.n, u:'empresas', u1:'empresa', f:'filq:'+f.l})), 'var(--c3)', D.filialSim);
+
+
+  const tb = [
+    ['Participantes', N],
+    ['Interesse: Atração e Seleção', D.atracao], ['Interesse: Monitoramento da jornada', D.monit],
+    ['Marcaram as duas soluções', D.ambos], ['Só Atração e Seleção', D.soAtr], ['Só Monitoramento', D.soMon],
+    ...D.porte.map(p => ['Colaboradores: ' + p.l, p.n]),
+    ['Têm filial', D.filialSim], ['Não têm filial', N - D.filialSim],
+  ];
+  $('#tbl tbody').innerHTML = tb.map(r => `<tr><td>${esc(r[0])}</td><td class="r">${r[1]}</td><td class="r">${pct(r[1])}%</td></tr>`).join('')
+    + `<tr><td>Filiais somadas (empresas com filial)</td><td class="r">${D.filialTotal}</td><td class="r">—</td></tr>`
+    + `<tr><td>Mediana de filiais (empresas com filial)</td><td class="r">${String(D.filialMediana).replace('.', ',')}</td><td class="r">—</td></tr>`;
+
+  const card = p => `<div class="p"><b>${esc(p.nome)}</b><span class="cg">${esc(p.cargo)}</span><span class="em">${esc(p.empresa)}</span>
+    <div class="tags"><span>${esc(p.porte === 'Até 50' ? 'Até 50' : p.porte.replace('-', '–'))} colab.</span><span>${p.filial === 'Sim' ? esc(p.qtd) + (p.qtd === '1' ? ' filial' : ' filiais') : 'Sem filial'}</span>${isA(p) ? '<span class="a">Atração e Seleção</span>' : ''}${isM(p) ? '<span class="m">Monitoramento</span>' : ''}</div></div>`;
+  const tsv = list => ['Nome\tCargo\tEmpresa\tColaboradores\tFilial\tQtd filiais\tInteresse', ...list.map(p => [p.nome, p.cargo, p.empresa, p.porte, p.filial, p.qtd, p.interesse].join('\t'))].join('\n');
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
+  async function copy(list){ try { await navigator.clipboard.writeText(tsv(list)); toast(`${list.length} contatos copiados — cole no Excel ou Sheets`); } catch(_) { toast('Não foi possível copiar neste navegador'); } }
+  let cur = [], lastFocus = null;
+  function openF(k){
+    const o = filt(k); if (!o) return;
+    cur = P.filter(o.f).sort((a, b) => a.empresa.localeCompare(b.empresa, 'pt'));
+    $('#dTitle').textContent = o.t;
+    $('#dCount').textContent = `${cur.length} ${cur.length === 1 ? 'pessoa' : 'pessoas'} · ${pct(cur.length)}% do total`;
+    $('#dSub').textContent = 'Ordenado por empresa.';
+    $('#dList').innerHTML = cur.map(card).join('') || '<p class="empty">Ninguém neste grupo.</p>';
+    $('#dList').scrollTop = 0;
+    lastFocus = document.activeElement; $('#dw').classList.add('open'); tip.classList.remove('on'); setTimeout(() => $('#dx').focus(), 50);
+  }
+  function closeF(){ $('#dw').classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+  document.addEventListener('click', e => { const t = e.target.closest('[data-f]'); if (t) openF(t.dataset.f); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeF();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-f]')) { e.preventDefault(); openF(e.target.dataset.f); }
+  });
+  $('#scrim').addEventListener('click', closeF); $('#dx').addEventListener('click', closeF);
+  $('#dCopy').addEventListener('click', () => copy(cur));
+  const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const sorted = [...P].sort((a, b) => a.empresa.localeCompare(b.empresa, 'pt'));
+  let shown = sorted;
+  function renderAll(){ const q = norm($('#q').value.trim()); shown = sorted.filter(p => !q || norm(p.nome + ' ' + p.cargo + ' ' + p.empresa).includes(q)); $('#plist').innerHTML = shown.map(card).join('') || '<p class="empty">Nenhum participante encontrado.</p>'; }
+  $('#q').addEventListener('input', renderAll); $('#copyAll').addEventListener('click', () => copy(shown)); renderAll();
+
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll('[data-w]').forEach(e => e.style.width = e.dataset.w + '%');
+    document.querySelectorAll('[data-h]').forEach(e => e.style.height = e.dataset.h + '%');
+  }, 60));
+
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('[data-tip]');
+    if (!t) { tip.classList.remove('on'); return; }
+    tip.textContent = t.dataset.tip; tip.classList.add('on');
+    const w = tip.offsetWidth, x = Math.min(e.clientX + 14, innerWidth - w - 8);
+    tip.style.left = x + 'px'; tip.style.top = (e.clientY - tip.offsetHeight - 12) + 'px';
+  });
+  document.addEventListener('pointerleave', () => tip.classList.remove('on'));
+}
+</script>
+</body>
+</html>
